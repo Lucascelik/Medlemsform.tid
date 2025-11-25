@@ -17,7 +17,7 @@ public class Main extends Application {
 
     private int seconds = 0;
     private Timeline timeline;
-
+    
     @Override
     public void start(Stage stage){
 
@@ -45,6 +45,44 @@ public class Main extends Application {
 
     Button saveButton = new Button("Spara medlem");
     form.add(saveButton,1,4);
+
+
+    TextArea memberArea = new TextArea();
+    memberArea.setEditable(false);
+    memberArea.setPrefRowCount(5);
+
+
+    Label timerLabel = new Label("00:00:00");
+    timerLabel.setStyle("-fx-font-size: 20px; -fx-font-weight: bold;");
+
+    Button startBtn = new Button("Start");
+    Button stopBtn = new Button("Stop");
+
+    timeline = new Timeline(new KeyFrame(Duration.seconds(1), e -> {
+        seconds++;
+        timerLabel.setText(formatTime(seconds));
+    }));
+    timeline.setCycleCount(Timeline.INDEFINITE);
+
+    startBtn.setOnAction(e -> timeline.play());
+    stopBtn.setOnAction(e -> timeline.pause());
+    saveButton.setOnAction(e->{
+        String text = String.format("sparad: %s %s, %s, %s",
+                firstNameField.getText(),
+                lastNameField.getText(),
+                phoneField.getText(),
+                addressField.getText());
+
+        if (!memberArea.getText().isEmpty()){
+            memberArea.appendText("\n");
+        }
+        memberArea.appendText(text);
+        firstNameField.clear();
+        lastNameField.clear();
+        phoneField.clear();
+        addressField.clear();
+    });
+
     }
 
 }
